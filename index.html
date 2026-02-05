@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Shree Mobile Shopee - Best Mobile Shop in Narhe, Pune</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#e64a33",
+                        "primary-light": "#f06543",
+                        "accent": "#ff8c42",
+                        "charcoal": "#1a1c1e",
+                        "background-light": "#f8f9fa",
+                        "background-dark": "#0f172a",
+                    },
+                    fontFamily: {
+                        "display": ["Poppins", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "1.25rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "3xl": "3rem",
+                        "full": "9999px"
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-out forwards',
+                        'fade-up': 'fadeUp 0.7s ease-out forwards',
+                        'fade-left': 'fadeLeft 0.7s ease-out forwards',
+                        'fade-right': 'fadeRight 0.7s ease-out forwards',
+                        'scale-up': 'scaleUp 0.6s ease-out forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'bounce-in': 'bounceIn 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: 0 },
+                            '100%': { opacity: 1 },
+                        },
+                        fadeUp: {
+                            '0%': { opacity: 0, transform: 'translateY(30px)' },
+                            '100%': { opacity: 1, transform: 'translateY(0)' },
+                        },
+                        fadeLeft: {
+                            '0%': { opacity: 0, transform: 'translateX(-30px)' },
+                            '100%': { opacity: 1, transform: 'translateX(0)' },
+                        },
+                        fadeRight: {
+                            '0%': { opacity: 0, transform: 'translateX(30px)' },
+                            '100%': { opacity: 1, transform: 'translateX(0)' },
+                        },
+                        scaleUp: {
+                            '0%': { opacity: 0, transform: 'scale(0.95)' },
+                            '100%': { opacity: 1, transform: 'scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        pulse: {
+                            '0%, 100%': { opacity: 1 },
+                            '50%': { opacity: .5 },
+                        },
+                        bounceIn: {
+                            '0%': { opacity: 0, transform: 'scale(0.8)' },
+                            '50%': { transform: 'scale(1.05)' },
+                            '100%': { opacity: 1, transform: 'scale(1)' },
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+.background-div {
+  background-image: url("image.png"); /* 1. Specify the image URL */
+  background-repeat: no-repeat;            /* 2. Prevent the image from repeating */
+  background-size: cover;                 /* 3. Scale the image to cover the entire container */
+  width: 100%;                            /* Optional: Set the width of the div */
+  height: 700px;                          /* Optional: Set a height so the image is visible */
+}
+</style>
+<style type="text/tailwindcss">
+        :root {
+            --primary-gradient: linear-gradient(135deg, #f06543 0%, #e64a33 100%);
+            --charcoal-gradient: linear-gradient(135deg, #2d2f31 0%, #1a1c1e 100%);
+            --grey-gradient: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        body { 
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined { 
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+        }
+        .bg-logo-gradient { 
+            background: var(--primary-gradient); 
+        }
+        .text-logo-gradient {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-clip {
+            clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+        }
+        .pattern-dots {
+            background-image: radial-gradient(#e64a33 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+        }
+        .deep-shadow {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        /* FIX: Proper overflow control for mobile menu */
+        html.mobile-menu-open {
+            overflow: hidden !important;
+            height: 100% !important;
+        }
+        
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Scroll animation classes */
+        .scroll-animate {
+            opacity: 0;
+            will-change: opacity, transform;
+        }
+        .scroll-animate.appear {
+            opacity: 1;
+            will-change: auto;
+        }
+        
+        .scroll-fade-up { 
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .scroll-fade-up.appear { 
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .scroll-fade-left { 
+            transform: translateX(-30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .scroll-fade-left.appear { 
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .scroll-fade-right { 
+            transform: translateX(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .scroll-fade-right.appear { 
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .scroll-scale-up { 
+            transform: scale(0.95);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .scroll-scale-up.appear { 
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .scroll-bounce-in.appear {
+            animation: bounceIn 0.8s ease-out forwards;
+        }
+        
+        /* Staggered animations */
+        .stagger-group > * {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .stagger-group.appear > *:nth-child(1) { transition-delay: 0.1s; }
+        .stagger-group.appear > *:nth-child(2) { transition-delay: 0.2s; }
+        .stagger-group.appear > *:nth-child(3) { transition-delay: 0.3s; }
+        .stagger-group.appear > *:nth-child(4) { transition-delay: 0.4s; }
+        .stagger-group.appear > *:nth-child(5) { transition-delay: 0.5s; }
+        .stagger-group.appear > * {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Section divider animation */
+        .section-divider {
+            position: relative;
+        }
+        .section-divider::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 96px;
+            height: 3px;
+            background: var(--primary-gradient);
+            border-radius: 9999px;
+            transition: transform 0.8s ease;
+            transform-origin: left;
+        }
+        .section-divider.appear::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+        
+        /* Reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            .scroll-animate,
+            .stagger-group > * {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+                animation: none !important;
+            }
+            .section-divider::after {
+                display: none;
+            }
+        }
+        
+        /* Button hover effects */
+        .btn-hover {
+            transition: all 0.3s ease;
+            will-change: transform, box-shadow;
+        }
+        .btn-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(230, 74, 51, 0.4);
+        }
+        .btn-hover:active {
+            transform: translateY(0);
+        }
+        
+        /* Mobile menu styles */
+        #mobile-menu {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        #mobile-menu-backdrop {
+            transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        /* Image loading optimization */
+        .lazy-load {
+            transition: opacity 0.4s ease;
+        }
+        .lazy-load.loaded {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-background-dark font-display text-slate-800 dark:text-slate-100 transition-colors">
+<div class="relative flex min-h-screen flex-col">
+<header class="sticky top-0 z-50 bg-white/90 dark:bg-background-dark/90 backdrop-blur-xl border-b border-slate-200/60 dark:border-slate-800">
+<div class="max-w-[1280px] mx-auto px-6 py-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-11 bg-logo-gradient rounded-xl flex items-center justify-center text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1">shopping_bag</span>
+</div>
+<div>
+<h2 class="text-xl font-900 leading-none tracking-tight">SHREE</h2>
+<p class="text-[10px] font-bold text-primary uppercase tracking-[0.2em]">Mobile Shopee</p>
+</div>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-semibold hover:text-primary transition-colors relative group" href="#home">
+    Home
+    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors relative group" href="#about">
+    About
+    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors relative group" href="#services">
+    Services
+    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors relative group" href="#why-us">
+    Why Us
+    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors relative group" href="#reviews">
+    Reviews
+    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+</a>
+</nav>
+<button class="hidden md:block bg-logo-gradient hover:opacity-90 text-white px-7 py-2.5 rounded-full text-sm font-bold transition-all shadow-lg shadow-primary/30 btn-hover">
+    Call Now
+</button>
+<!-- Mobile menu button -->
+<button id="mobile-menu-button" class="md:hidden p-2 text-slate-700 dark:text-slate-200 hover:text-primary transition-colors">
+    <span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+</div>
+</header>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="fixed inset-0 z-50 transform translate-x-full">
+    <div id="mobile-menu-backdrop" class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm opacity-0"></div>
+    <div class="relative bg-white dark:bg-background-dark h-full w-4/5 max-w-sm ml-auto flex flex-col shadow-xl">
+        <div class="p-6 flex justify-between items-center border-b border-slate-200 dark:border-slate-800">
+            <div class="flex items-center gap-3">
+                <div class="size-10 bg-logo-gradient rounded-xl flex items-center justify-center text-white">
+                    <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1">shopping_bag</span>
+                </div>
+                <div>
+                    <h2 class="text-xl font-900 leading-none">SHREE</h2>
+                    <p class="text-[9px] font-bold text-primary uppercase tracking-[0.2em]">Mobile Shopee</p>
+                </div>
+            </div>
+            <button id="close-mobile-menu" class="text-slate-500 hover:text-primary dark:text-slate-400 dark:hover:text-primary transition-colors">
+                <span class="material-symbols-outlined text-3xl">close</span>
+            </button>
+        </div>
+        <nav class="flex flex-col p-6 pt-4 gap-2">
+            <a class="text-lg font-semibold py-3 px-4 rounded-xl hover:bg-primary/5 dark:hover:bg-white/5 transition-colors flex items-center justify-between" href="#home">
+                Home
+                <span class="material-symbols-outlined text-primary text-xl">home</span>
+            </a>
+            <a class="text-lg font-semibold py-3 px-4 rounded-xl hover:bg-primary/5 dark:hover:bg-white/5 transition-colors flex items-center justify-between" href="#about">
+                About
+                <span class="material-symbols-outlined text-primary text-xl">info</span>
+            </a>
+            <a class="text-lg font-semibold py-3 px-4 rounded-xl hover:bg-primary/5 dark:hover:bg-white/5 transition-colors flex items-center justify-between" href="#services">
+                Services
+                <span class="material-symbols-outlined text-primary text-xl">handyman</span>
+            </a>
+            <a class="text-lg font-semibold py-3 px-4 rounded-xl hover:bg-primary/5 dark:hover:bg-white/5 transition-colors flex items-center justify-between" href="#why-us">
+                Why Us
+                <span class="material-symbols-outlined text-primary text-xl">workspace_premium</span>
+            </a>
+            <a class="text-lg font-semibold py-3 px-4 rounded-xl hover:bg-primary/5 dark:hover:bg-white/5 transition-colors flex items-center justify-between" href="#reviews">
+                Reviews
+                <span class="material-symbols-outlined text-primary text-xl">reviews</span>
+            </a>
+        </nav>
+        <div class="p-6 mt-auto border-t border-slate-200 dark:border-slate-800">
+    <!-- FIXED: Call button converted to tel: link with proper Indian number format -->
+    <a href="tel:+919130304741" class="bg-logo-gradient hover:opacity-90 text-white px-6 py-4 rounded-full text-lg font-bold transition-all shadow-lg shadow-primary/30 w-full flex items-center justify-center gap-3 btn-hover">
+        <span class="material-symbols-outlined text-xl">call</span>
+        Call Now
+    </a>
+    <div class="mt-6 pt-6 border-t border-slate-200 dark:border-slate-800 text-center">
+        <p class="text-xs text-slate-500 dark:text-slate-400">Mon - Sun: 10:00 AM - 10:00 PM</p>
+        <p class="text-sm font-bold mt-1">+91 98765 43210</p>
+    </div>
+</div>
+</div>
+</div>
+
+<section id="home" class="relative bg-slate-950 overflow-hidden hero-clip pb-48">
+<div class="absolute inset-0 opacity-40">
+<img alt="Premium Mobile Shop Interior with smartphones display" class="w-full h-full object-cover lazy-load" src="">
+</div>
+<div class="background-div">   
+<div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/60 to-transparent"></div>
+
+<div class="relative z-10 max-w-[1280px] mx-auto px-6 py-20 md:py-32">
+<div class="max-w-3xl">
+<span class="inline-block bg-primary/20 text-primary-light px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-6 backdrop-blur-sm border border-primary/20 scroll-animate" style="animation-delay: 0.2s">Premium Tech Destination</span>
+<h1 class="text-white text-5xl md:text-7xl font-900 leading-[1.05] tracking-tight mb-8 scroll-animate" style="animation-delay: 0.4s">
+    Best Mobile Shop in <br/><span class="text-logo-gradient">Narhe, Pune</span>
+</h1>
+<p class="text-slate-300 text-lg md:text-xl font-medium mb-12 max-w-2xl leading-relaxed scroll-animate" style="animation-delay: 0.6s">
+    Experience the latest smartphones, genuine accessories, and expert repairs under one roof. Your trusted local partner for 5+ years.
+</p>
+<div class="flex flex-wrap gap-4 scroll-animate" style="animation-delay: 0.8s">
+    <!-- FIXED: Call button with proper tel: link -->
+    <a href="tel:+919130304741" class="flex items-center gap-3 bg-logo-gradient hover:scale-105 active:scale-95 text-white px-10 py-5 rounded-full font-bold transition-all shadow-xl shadow-primary/30 group btn-hover">
+        <span class="material-symbols-outlined group-hover:rotate-12 transition-transform">call</span>
+        Call Now
+    </a>
+    <!-- FIXED: Directions button with secure external link -->
+    <a href="https://maps.app.goo.gl/eB65KjyoaYTY1LGn7" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white px-10 py-5 rounded-full font-bold transition-all border border-white/20 hover:scale-105 btn-hover">
+        <span class="material-symbols-outlined">directions</span>
+        Get Directions
+    </a>
+</div>
+</div> 
+</div>
+</div>
+</section>
+<section class="px-6 -mt-32 md:-mt-44 relative z-30 mb-32">
+<div class="max-w-[1280px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 stagger-group">
+<div class="stat-card-stagger bg-primary p-12 rounded-[2.5rem] text-white deep-shadow flex flex-col justify-between min-h-[320px] transform hover:-translate-y-2 transition-transform duration-300 scroll-bounce-in">
+<div class="flex flex-col gap-2">
+<div class="flex gap-1 mb-2">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1">star</span>
+</div>
+</div>
+<div>
+<p class="text-7xl font-900 leading-none tracking-tighter">4.9</p>
+<p class="text-sm font-bold uppercase tracking-widest mt-4 opacity-90">Google Rating</p>
+</div>
+</div>
+<div class="stat-card-stagger bg-white p-12 rounded-[2.5rem] text-slate-900 deep-shadow flex flex-col justify-between min-h-[320px] transform hover:-translate-y-2 transition-transform duration-300 border border-slate-100 scroll-bounce-in">
+<div class="size-20 bg-primary/10 rounded-3xl flex items-center justify-center">
+<span class="material-symbols-outlined text-5xl text-primary" style="font-variation-settings: 'FILL' 1">reviews</span>
+</div>
+<div>
+<p class="text-7xl font-900 leading-none tracking-tighter text-charcoal">450+</p>
+<p class="text-sm font-bold uppercase tracking-widest mt-4 text-slate-500">Verified Reviews</p>
+</div>
+</div>
+<div class="stat-card-stagger bg-white p-12 rounded-[2.5rem] text-slate-900 deep-shadow flex flex-col justify-between min-h-[320px] transform hover:-translate-y-2 transition-transform duration-300 border border-slate-100 scroll-bounce-in">
+<div class="size-20 bg-primary/10 rounded-3xl flex items-center justify-center">
+<span class="material-symbols-outlined text-5xl text-primary" style="font-variation-settings: 'FILL' 1">diversity_3</span>
+</div>
+<div>
+<p class="text-7xl font-900 leading-none tracking-tighter text-charcoal">600+</p>
+<p class="text-sm font-bold uppercase tracking-widest mt-4 text-slate-500">Happy Customers</p>
+</div>
+</div>
+<div class="stat-card-stagger bg-charcoal p-12 rounded-[2.5rem] text-white deep-shadow flex flex-col justify-between min-h-[320px] transform hover:-translate-y-2 transition-transform duration-300 scroll-bounce-in">
+<div class="size-20 bg-white/10 rounded-3xl flex items-center justify-center">
+<span class="material-symbols-outlined text-5xl text-primary" style="font-variation-settings: 'FILL' 1">verified</span>
+</div>
+<div>
+<p class="text-7xl font-900 leading-none tracking-tighter">5+</p>
+<p class="text-sm font-bold uppercase tracking-widest mt-4 text-slate-400">Years Expertise</p>
+</div>
+</div>
+</div>
+</section>
+<section class="px-6 py-24 bg-white" id="about">
+<div class="max-w-[1280px] mx-auto grid md:grid-cols-2 gap-24 items-center">
+<div class="order-2 md:order-1 relative scroll-fade-left">
+<div class="absolute -top-10 -left-10 w-64 h-64 bg-primary/5 rounded-full blur-3xl"></div>
+<div class="relative z-10">
+<span class="text-primary font-bold tracking-[0.2em] uppercase text-sm block mb-4">Our Legacy</span>
+<h2 class="text-4xl md:text-5xl font-900 mb-8 text-slate-900 leading-tight">Expert Solutions with a <span class="text-logo-gradient">Personal Touch</span></h2>
+<p class="text-slate-600 text-lg mb-10 leading-relaxed">
+    At SHREE MOBILE SHOPEE, we've redefined the mobile retail experience in Narhe. We don't just sell devices; we build relationships. Our expert technicians ensure your gadgets are handled with precision, while our sales team helps you find the perfect fit.
+</p>
+<div class="space-y-4">
+<div class="flex items-center gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-100 hover:border-primary/30 transition-colors">
+<div class="bg-primary text-white p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-xl">check</span>
+</div>
+<span class="font-bold text-slate-700">Express Repair (Under 60 Mins)</span>
+</div>
+<div class="flex items-center gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-100 hover:border-primary/30 transition-colors">
+<div class="bg-primary text-white p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-xl">check</span>
+</div>
+<span class="font-bold text-slate-700">100% Genuine Accessories</span>
+</div>
+</div>
+</div>
+</div>
+<div class="order-1 md:order-2 scroll-fade-right">
+<div class="relative group">
+<div class="absolute -inset-4 bg-logo-gradient rounded-[3rem] opacity-20 group-hover:opacity-30 transition-opacity"></div>
+<img alt="Expert technician repairing smartphone at Shree Mobile Shopee" class="rounded-[2.5rem] shadow-2xl relative z-10 w-full lazy-load" src="image3.png">
+<div class="absolute -bottom-6 -left-6 bg-charcoal text-white p-8 rounded-3xl shadow-2xl z-20 max-w-[220px]">
+<p class="text-3xl font-900 text-primary mb-1">5+</p>
+<p class="text-xs font-bold uppercase tracking-wider text-slate-400">Years of Service in Narhe</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="px-6 py-24 bg-slate-50 relative overflow-hidden" id="services">
+<div class="absolute inset-0 pattern-dots opacity-5"></div>
+<div class="max-w-[1280px] mx-auto relative z-10">
+<div class="text-center mb-20 section-divider">
+<span class="text-primary font-bold tracking-[0.2em] uppercase text-sm block mb-4 scroll-animate" style="animation-delay: 0.1s">What We Offer</span>
+<h2 class="text-4xl md:text-5xl font-900 text-slate-900 mb-6 scroll-animate" style="animation-delay: 0.2s">Our Services</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-10 stagger-group">
+<div class="group text-center scroll-scale-up">
+<div class="size-28 bg-white rounded-full flex items-center justify-center mx-auto mb-8 shadow-xl relative group-hover:scale-110 transition-transform duration-500">
+<div class="absolute inset-0 bg-primary/10 rounded-full blur-xl group-hover:bg-primary/20 transition-all duration-500"></div>
+<span class="material-symbols-outlined text-5xl text-primary relative z-10">add_shopping_cart</span>
+</div>
+<h3 class="font-bold text-xl mb-3">New Mobiles</h3>
+<p class="text-sm text-slate-500 leading-relaxed">Latest flagship &amp; budget smartphones from top brands.</p>
+</div>
+<div class="group text-center scroll-scale-up">
+<div class="size-28 bg-white rounded-full flex items-center justify-center mx-auto mb-8 shadow-xl relative group-hover:scale-110 transition-transform duration-500">
+<div class="absolute inset-0 bg-primary/10 rounded-full blur-xl group-hover:bg-primary/20 transition-all duration-500"></div>
+<span class="material-symbols-outlined text-5xl text-primary relative z-10">cached</span>
+</div>
+<h3 class="font-bold text-xl mb-3">Used Mobiles</h3>
+<p class="text-sm text-slate-500 leading-relaxed">Certified pre-owned devices with store warranty.</p>
+</div>
+<div class="group text-center scroll-scale-up">
+<div class="size-28 bg-white rounded-full flex items-center justify-center mx-auto mb-8 shadow-xl relative group-hover:scale-110 transition-transform duration-500">
+<div class="absolute inset-0 bg-primary/10 rounded-full blur-xl group-hover:bg-primary/20 transition-all duration-500"></div>
+<span class="material-symbols-outlined text-5xl text-primary relative z-10">handyman</span>
+</div>
+<h3 class="font-bold text-xl mb-3">Repairs</h3>
+<p class="text-sm text-slate-500 leading-relaxed">Fast screen, battery, and software hardware fixes.</p>
+</div>
+<div class="group text-center scroll-scale-up">
+<div class="size-28 bg-white rounded-full flex items-center justify-center mx-auto mb-8 shadow-xl relative group-hover:scale-110 transition-transform duration-500">
+<div class="absolute inset-0 bg-primary/10 rounded-full blur-xl group-hover:bg-primary/20 transition-all duration-500"></div>
+<span class="material-symbols-outlined text-5xl text-primary relative z-10">headphones</span>
+</div>
+<h3 class="font-bold text-xl mb-3">Accessories</h3>
+<p class="text-sm text-slate-500 leading-relaxed">Premium cases, tempered glass, and audio gear.</p>
+</div>
+<div class="group text-center scroll-scale-up">
+<div class="size-28 bg-white rounded-full flex items-center justify-center mx-auto mb-8 shadow-xl relative group-hover:scale-110 transition-transform duration-500">
+<div class="absolute inset-0 bg-primary/10 rounded-full blur-xl group-hover:bg-primary/20 transition-all duration-500"></div>
+<span class="material-symbols-outlined text-5xl text-primary relative z-10">sim_card</span>
+</div>
+<h3 class="font-bold text-xl mb-3">SIM &amp; Recharge</h3>
+<p class="text-sm text-slate-500 leading-relaxed">New connections and instant mobile recharges.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="px-6 py-24 bg-charcoal text-white" id="why-us">
+<div class="max-w-[1280px] mx-auto grid md:grid-cols-2 gap-20 items-center">
+<div class="flex justify-center scroll-fade-left">
+<div class="relative inline-block">
+<img alt="Happy customers at Shree Mobile Shopee store in Narhe" class="rounded-[2.5rem] shadow-2xl relative z-10 grayscale hover:grayscale-0 transition-all duration-700 max-h-[500px] object-cover lazy-load" src="Image2.png">
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-primary/20 rounded-full blur-3xl"></div>
+</div>
+</div>
+<div class="md:pl-10 scroll-fade-right">
+<span class="text-primary font-bold tracking-[0.2em] uppercase text-sm block mb-4">Why Choose Us</span>
+<h2 class="text-4xl md:text-5xl font-900 mb-12 leading-tight">Your Trusted Tech Partner in <span class="text-logo-gradient">Narhe</span></h2>
+<div class="space-y-10 stagger-group">
+<div class="flex gap-6 group">
+<div class="shrink-0 w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center border border-white/10 group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-3xl text-primary">verified_user</span>
+</div>
+<div>
+<h4 class="text-xl font-bold mb-2">Locally Trusted</h4>
+<p class="text-slate-400">Deeply rooted in the Narhe community with thousands of satisfied regular customers.</p>
+</div>
+</div>
+<div class="flex gap-6 group">
+<div class="shrink-0 w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center border border-white/10 group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-3xl text-primary">payments</span>
+</div>
+<div>
+<h4 class="text-xl font-bold mb-2">Honest Pricing</h4>
+<p class="text-slate-400">Competitive market rates for new devices and complete transparency in repair costs.</p>
+</div>
+</div>
+<div class="flex gap-6 group">
+<div class="shrink-0 w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center border border-white/10 group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-3xl text-primary">bolt</span>
+</div>
+<div>
+<h4 class="text-xl font-bold mb-2">Express Turnaround</h4>
+<p class="text-slate-400">We respect your time. Most repairs and activations are completed while you wait.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="px-6 py-24 bg-white" id="reviews">
+<div class="max-w-[1280px] mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+<div class="scroll-fade-up">
+<span class="text-primary font-bold tracking-[0.2em] uppercase text-sm block mb-4">Testimonials</span>
+<h2 class="text-4xl md:text-5xl font-900 text-slate-900 leading-tight">Voices of Our Customers</h2>
+</div>
+<div class="bg-slate-50 px-8 py-5 rounded-[2rem] border border-slate-200 flex items-center gap-4 scroll-fade-up" style="animation-delay: 0.2s">
+<div class="text-3xl font-900 text-charcoal pr-4 border-r border-slate-200">4.9</div>
+<div class="flex flex-col">
+<div class="flex text-yellow-500">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1">star</span>
+</div>
+<span class="text-[10px] font-bold uppercase text-slate-400 tracking-wider">Google Rating</span>
+</div>
+</div>
+</div>
+<div class="grid md:grid-cols-3 gap-8 stagger-group">
+<div class="bg-slate-50 p-10 rounded-[2.5rem] border border-slate-200 relative group hover:bg-white hover:shadow-2xl transition-all duration-300 scroll-scale-up">
+<span class="material-symbols-outlined text-primary/10 text-7xl absolute top-8 right-8 transition-all group-hover:scale-110 group-hover:opacity-20">format_quote</span>
+<p class="text-slate-600 mb-8 italic text-lg leading-relaxed relative z-10">"Excellent service! I got my iPhone screen replaced in just 1 hour. Original quality and very reasonable price."</p>
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-logo-gradient rounded-full flex items-center justify-center text-white font-bold">RD</div>
+<p class="font-bold text-slate-900">Rahul Deshmukh</p>
+</div>
+</div>
+<div class="bg-slate-50 p-10 rounded-[2.5rem] border border-slate-200 relative group hover:bg-white hover:shadow-2xl transition-all duration-300 scroll-scale-up">
+<span class="material-symbols-outlined text-primary/10 text-7xl absolute top-8 right-8 transition-all group-hover:scale-110 group-hover:opacity-20">format_quote</span>
+<p class="text-slate-600 mb-8 italic text-lg leading-relaxed relative z-10">"The best shop for accessories in Narhe. Huge collection of covers and tempered glass. The staff is very polite."</p>
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-logo-gradient rounded-full flex items-center justify-center text-white font-bold">PK</div>
+<p class="font-bold text-slate-900">Priya K.</p>
+</div>
+</div>
+<div class="bg-slate-50 p-10 rounded-[2.5rem] border border-slate-200 relative group hover:bg-white hover:shadow-2xl transition-all duration-300 scroll-scale-up">
+<span class="material-symbols-outlined text-primary/10 text-7xl absolute top-8 right-8 transition-all group-hover:scale-110 group-hover:opacity-20">format_quote</span>
+<p class="text-slate-600 mb-8 italic text-lg leading-relaxed relative z-10">"Bought a certified used device. It works like brand new! Highly recommend for reliable mobile solutions."</p>
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-logo-gradient rounded-full flex items-center justify-center text-white font-bold">AM</div>
+<p class="font-bold text-slate-900">Amit Mane</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<footer class="bg-slate-950 text-white mt-auto overflow-hidden" id="contact">
+  <div class="max-w-[1280px] mx-auto grid md:grid-cols-2">
+    <!-- Map Section - Fixed iframe implementation -->
+    <div class="h-[450px] md:h-auto min-h-[450px] relative overflow-hidden">
+      <div class="absolute inset-0">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3784.8451991760217!2d73.8235011!3d18.4453364!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2955db36e303d%3A0x21f3f63928795c45!2sSHREE%20MOBILE%20SHOPEE!5e0!3m2!1sen!2sin!4v1770287634714!5m2!1sen!2sin" 
+          class="w-full h-full border-0"
+          allowfullscreen 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+    
+    <!-- Contact Info Section -->
+    <div class="p-12 md:p-24 relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+      <div class="relative z-10">
+        <div class="flex items-center gap-4 mb-12 scroll-fade-up">
+          <div class="size-14 bg-logo-gradient rounded-2xl flex items-center justify-center text-white shadow-xl shadow-primary/20">
+            <span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1">shopping_bag</span>
+          </div>
+          <div>
+            <h2 class="text-3xl font-900 tracking-tight leading-none uppercase">SHREE</h2>
+            <p class="text-xs font-bold text-primary-light uppercase tracking-[0.3em] mt-1">Mobile Shopee</p>
+          </div>
+        </div>
+        
+        <div class="space-y-10 stagger-group">
+          <!-- LOCATION BUTTON - Click opens Google Maps -->
+          <a href="https://www.google.com/maps/dir//SHREE+MOBILE+SHOPEE,+Shop+No.+4,+Shree+Control+Chowk,+Narhe,+Pune+411041/@18.4453364,73.8235011,17z" 
+             target="_blank" 
+             rel="noopener noreferrer"
+             class="flex gap-6 group no-underline hover:opacity-90 transition-opacity">
+            <div class="shrink-0 w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center border border-white/10 group-hover:bg-red-500/20 transition-colors">
+              <span class="material-symbols-outlined text-red-400">location_on</span>
+            </div>
+            <div>
+              <p class="text-slate-400 text-xs font-bold uppercase tracking-widest mb-1">Our Store</p>
+              <p class="text-white font-medium text-lg leading-relaxed">Shop No. 4, Shree Control Chowk, Narhe, Pune 411041</p>
+            </div>
+          </a>
+          
+          <!-- CALL BUTTON - Click initiates phone call -->
+          <a href="tel:+919876543210" 
+             class="flex gap-6 group no-underline hover:opacity-90 transition-opacity">
+            <div class="shrink-0 w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center border border-white/10 group-hover:bg-green-500/20 transition-colors">
+              <span class="material-symbols-outlined text-green-400">call</span>
+            </div>
+            <div>
+              <p class="text-slate-400 text-xs font-bold uppercase tracking-widest mb-1">Call Now</p>
+              <p class="text-white font-medium text-lg">+91 98765 43210</p>
+            </div>
+          </a>
+          
+          <div class="flex gap-6 group">
+            <div class="shrink-0 w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center border border-white/10 group-hover:bg-primary/20 transition-colors">
+              <span class="material-symbols-outlined text-primary-light">schedule</span>
+            </div>
+            <div>
+              <p class="text-slate-400 text-xs font-bold uppercase tracking-widest mb-1">Working Hours</p>
+              <p class="text-white font-medium text-lg">Mon - Sun: 10:00 AM - 10:00 PM</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Updated Social Icons Section with Brand Icons -->
+        <div class="mt-16 pt-10 border-t border-white/10 flex flex-wrap gap-4 items-center justify-between scroll-fade-up" style="animation-delay: 0.4s">
+          <div class="flex gap-4">
+            <!-- WhatsApp Icon -->
+            <a 
+              href="https://wa.me/919876543210" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center hover:bg-[#25D366]/20 transition-all border border-white/10"
+              aria-label="WhatsApp">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="#25D366">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.199.05-.372-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.372-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.199 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.491h.004c-2.255-.001-4.498-.577-6.538-1.724l-.333-.185-2.549.662c-.496.129-.992-.173-1.119-.678l-.181-.719c-1.293-5.254-.935-10.85 1.028-15.72 1.856-4.606 5.226-8.145 9.564-10.03C9.823-.38 10.844-.001 12 .001c3.356 0 6.658 1.297 9.139 3.78l.148.149c2.554 2.564 3.939 5.94 3.939 9.563 0 3.484-1.297 6.788-3.741 9.233l-.149.148c-2.536 2.528-5.875 3.899-9.444 3.899l-.255-.004z"/>
+              </svg>
+            </a>
+            
+            <!-- Instagram Icon -->
+            <a 
+              href="https://instagram.com/shreemobileshopee" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center hover:bg-[#E4405F]/20 transition-all border border-white/10"
+              aria-label="Instagram">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="#E4405F">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.563.07 2.413.268 2.968.448.698.227 1.19.497 1.676.983.486.486.756.978.983 1.676.18.555.378 1.405.448 2.968.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.07 1.563-.268 2.413-.448 2.968-.227.698-.497 1.19-.983 1.676-.486.486-.978.756-1.676.983-.555.18-1.405.378-2.968.448-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.563-.07-2.413-.268-2.968-.448-.698-.227-1.19-.497-1.676-.983-.486-.486-.756-.978-.983-1.676-.18-.555-.378-1.405-.448-2.968-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.07-1.563.268-2.413.448-2.968.227-.698.497-1.19.983-1.676.486-.486.978-.756 1.676-.983.555-.18 1.405-.378 2.968-.448 1.266-.058 1.646-.07 4.85-.07zm0-2.163c-3.259 0-3.667.014-4.947.072-1.628.073-2.675.27-3.418.516-.793.263-1.47.63-2.147 1.307-.677.677-1.044 1.354-1.307 2.147-.246.743-.443 1.79-.516 3.418C2.014 8.333 2 8.741 2 12c0 3.259.014 3.667.072 4.947.073 1.628.27 2.675.516 3.418.263.793.63 1.47 1.307 2.147.677.677 1.354 1.044 2.147 1.307.743.246 1.79.443 3.418.516C8.333 21.986 8.741 22 12 22c3.259 0 3.667-.014 4.947-.072 1.628-.073 2.675-.27 3.418-.516.793-.263 1.47-.63 2.147-1.307.677-.677 1.044-1.354 1.307-2.147.246-.743.443-1.79.516-3.418.058-1.28.072-1.688.072-4.947s-.014-3.667-.072-4.947c-.073-1.628-.27-2.675-.516-3.418-.263-.793-.63-1.47-1.307-2.147-.677-.677-1.354-1.044-2.147-1.307-.743-.246-1.79-.443-3.418-.516C15.667 2.014 15.259 2 12 2zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm7.846-10.405a1.448 1.448 0 010 2.896 1.448 1.448 0 010-2.896z"/>
+              </svg>
+            </a>
+          </div>
+          <p class="text-slate-500 text-sm">© 2024 Shree Mobile Shopee. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Lazy load images
+    const lazyImages = document.querySelectorAll('.lazy-load');
+    lazyImages.forEach(img => {
+        img.classList.add('opacity-0');
+        img.onload = () => {
+            img.classList.add('loaded');
+            img.classList.remove('opacity-0');
+        };
+        img.src = img.src; // Trigger load
+    });
+    
+    // Mobile menu functionality
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const closeMobileMenuButton = document.getElementById('close-mobile-menu');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuBackdrop = document.getElementById('mobile-menu-backdrop');
+    const htmlElement = document.documentElement;
+    
+    // Open mobile menu
+    mobileMenuButton.addEventListener('click', () => {
+        mobileMenu.classList.remove('translate-x-full');
+        mobileMenu.classList.add('translate-x-0');
+        mobileMenuBackdrop.classList.add('opacity-100');
+        htmlElement.classList.add('mobile-menu-open');
+        document.body.style.overflow = 'hidden'; // Prevent background scroll
+    });
+    
+    // Close mobile menu function
+    function closeMenu() {
+        mobileMenu.classList.add('translate-x-full');
+        mobileMenu.classList.remove('translate-x-0');
+        mobileMenuBackdrop.classList.remove('opacity-100');
+        htmlElement.classList.remove('mobile-menu-open');
+        document.body.style.overflow = ''; // Restore scroll
+    }
+    
+    // Close menu on close button click
+    closeMobileMenuButton.addEventListener('click', closeMenu);
+    
+    // Close menu on backdrop click
+    mobileMenuBackdrop.addEventListener('click', closeMenu);
+    
+    // Close menu when clicking navigation links
+    document.querySelectorAll('#mobile-menu a[href^="#"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            closeMenu();
+            
+            // Handle smooth scroll after menu closes
+            setTimeout(() => {
+                const targetId = link.getAttribute('href');
+                if (targetId === '#') {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    return;
+                }
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const headerHeight = 80; // Height of the header
+                    const elementPosition = targetElement.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerHeight;
+                    
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            }, 300);
+        });
+    });
+    
+    // Desktop navigation smooth scrolling
+    document.querySelectorAll('header nav a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+            
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                const headerHeight = 80; // Height of the header
+                const elementPosition = targetElement.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerHeight;
+                
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+    
+    // Scroll animation system
+    const scrollAnimatedElements = document.querySelectorAll(`
+        .scroll-animate,
+        .scroll-fade-up,
+        .scroll-fade-left,
+        .scroll-fade-right,
+        .scroll-scale-up,
+        .stagger-group,
+        .section-divider
+    `);
+    
+    // Initialize elements already in view
+    function checkScrollAnimations() {
+        scrollAnimatedElements.forEach(element => {
+            const rect = element.getBoundingClientRect();
+            // Trigger when element is 80% in viewport
+            const isVisible = (rect.top <= window.innerHeight * 0.9) && (rect.bottom >= window.innerHeight * 0.1);
+            
+            if (isVisible && !element.classList.contains('appear')) {
+                element.classList.add('appear');
+            }
+        });
+    }
+    
+    // Initial check on load
+    window.addEventListener('load', checkScrollAnimations);
+    
+    // Check on scroll with throttle
+    let scrollTimer;
+    window.addEventListener('scroll', () => {
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(checkScrollAnimations, 50);
+    });
+    
+    // Trigger initial animations after a short delay
+    setTimeout(checkScrollAnimations, 300);
+    
+    // Navigation active state based on scroll position
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('header nav a');
+    
+    function updateNavActiveState() {
+        let currentSection = '';
+        
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 150; // Offset for header
+            const sectionBottom = sectionTop + section.offsetHeight;
+            
+            if (window.scrollY >= sectionTop && window.scrollY < sectionBottom) {
+                currentSection = section.getAttribute('id');
+            }
+        });
+        
+        navLinks.forEach(link => {
+            link.classList.remove('text-primary', 'font-bold');
+            const href = link.getAttribute('href');
+            if (href && href.includes(`#${currentSection}`)) {
+                link.classList.add('text-primary', 'font-bold');
+            }
+        });
+    }
+    
+    window.addEventListener('scroll', updateNavActiveState);
+    // Initial call after images load
+    window.addEventListener('load', updateNavActiveState);
+    
+    // Fix for iOS overflow scrolling
+    document.body.addEventListener('touchmove', function(e) {
+        if (htmlElement.classList.contains('mobile-menu-open')) {
+            e.preventDefault();
+        }
+    }, { passive: false });
+    
+    // Allow scroll on menu content
+    document.querySelector('#mobile-menu > div').addEventListener('touchmove', function(e) {
+        e.stopPropagation();
+    }, { passive: true });
+});
+</script>
+</body>
+</html>
